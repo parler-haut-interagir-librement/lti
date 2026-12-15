@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b7314f11a999273ece5e59977bbfae95fd962d015d7519eef31638f329f06b2a -->
+<!-- phil-dev source-sha256=84af0c444c9ded2102b19ed7502be5438c9d61e2326484c2131d3547bd79ee8c -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,30 @@
 Tous les changements notables de `phil/lti` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-15
+
+### Sécurité
+
+- Un lancement est lié au navigateur qui a commencé sa connexion (audit P-11) : `LoginInitiator` fabrique une liaison
+  au navigateur de 32 octets aléatoires à côté du `state` et du `nonce`, gardée dans `LoginState::$browserBinding`, que
+  l'application donne au navigateur hors de l'adresse, par un témoin par exemple. `LaunchValidator::validate()` la prend
+  en troisième argument et refuse, avant de lire le jeton, un lancement dont le navigateur ne tient aucune liaison, ou
+  une autre : un lancement commencé par un attaquant dans son propre navigateur et envoyé depuis celui d'une autre
+  personne ne connecte personne.
+- `AgsService` refuse une note datée de plus de `$maxClockSkew` secondes après l'horloge de la plateforme, 300 par
+  défaut (`DEFAULT_MAX_CLOCK_SKEW`), par une `InvalidData` (audit P-53) : gardée, une telle note rendait toute
+  correction de la note de l'apprenant plus ancienne qu'elle, jusqu'à ce moment.
+- Exige `phil/safe-http` 0.5.0-alpha, publiée en même temps que cette version avec ses correctifs de sécurité
+  (identifiants gardés sur la première origine d'une redirection, résolution du nom bornée par le délai) ; les versions
+  antérieures ne sont plus acceptées.
+
+### Modifié
+
+- `LoginState` prend la liaison au navigateur en dernier argument, `LoginStates::take()` la prend après l'état et ne
+  trouve que l'état enregistré avec elle, et `LaunchValidator::validate()` l'exige.
+- `AgsService` prend une horloge PSR-20, après le magasin des notes, et les secondes de `$maxClockSkew`.
+- Accepte `phil/url` 0.2, la version mineure qu'ouvre sa branche principale, ainsi que 0.1.6.
 
 ## 0.2.4-alpha - 2026-12-11
 

@@ -6,6 +6,28 @@ All notable changes to `phil/lti` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-15
+
+### Security
+
+- A launch is bound to the browser that started its login (audit P-11): `LoginInitiator` makes a browser binding of 32
+  random bytes beside the `state` and the `nonce`, kept in `LoginState::$browserBinding`, that the application gives
+  the browser apart from the address, a cookie for instance. `LaunchValidator::validate()` takes it as a third argument
+  and refuses, before reading the token, a launch whose browser holds no binding or another: a launch started by an
+  attacker in their own browser and posted from someone else's signs no one in.
+- `AgsService` refuses a score dated more than `$maxClockSkew` seconds after the platform's clock, 300 by default
+  (`DEFAULT_MAX_CLOCK_SKEW`), with an `InvalidData` (audit P-53): kept, such a score made every correction of the
+  learner's score older than it, until that moment.
+- Requires `phil/safe-http` 0.5.0-alpha, released beside this version with its security fixes (credentials kept on the
+  first origin across redirects, host lookup bounded by the timeout); earlier versions are no longer accepted.
+
+### Changed
+
+- `LoginState` takes the browser binding as its last argument, `LoginStates::take()` takes it after the state and
+  finds only the state saved with it, and `LaunchValidator::validate()` requires it.
+- `AgsService` takes a PSR-20 clock, after the score store, and the seconds of `$maxClockSkew`.
+- Accepts `phil/url` 0.2, the minor version its main branch opens, as well as 0.1.6.
+
 ## 0.2.4-alpha - 2026-12-11
 
 ### Changed
