@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=4a81ed8d58af8dc0ee7a85abd289c68c788871108342ee4e54dfce9915daa6e6 -->
+<!-- phil-dev source-sha256=55f6baae30d70bc5e48562328fb40d4b51d959a3153d0bb69f85254b11273c12 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,20 @@
 Tous les changements notables de `phil/lti` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.3-alpha - 2026-12-22
+
+### Corrigé
+
+- Les jetons, les états de connexion, les nonces et l'écart permis à une note durent le temps prévu autour d'un
+  changement d'heure, quand l'horloge est dans un fuseau qui en a un : l'écart était d'une heure.
+
+### Sécurité
+
+- Le jeton d'accès d'une plateforme ne va qu'aux origines des adresses que le lancement a données pour le service et à
+  celle du point de terminaison des jetons : `AgsClient` et `NrpsClient` suivaient le `next` d'un en-tête `Link`, ou
+  l'adresse d'un line item, vers n'importe quel autre hôte avec le jeton. Une telle adresse est maintenant refusée avec
+  une `InvalidRequest`, avant qu'un jeton soit demandé ; `NrpsClient::members()` s'y arrête.
 
 ## 0.3.2-alpha - 2026-12-18
 
