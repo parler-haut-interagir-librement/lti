@@ -26,7 +26,7 @@
         "ext-mbstring": "*",
         "ext-openssl": "*",
         "ext-sodium": "*",
-        "phil/safe-http": "^0.5.1@dev",
+        "phil/safe-http": "^0.5.1@dev || ^0.6@dev",
         "phil/url": "^0.1.6@dev || ^0.2@dev || ^0.3@dev",
         "psr/clock": "^1.0",
         "symfony/cache-contracts": "^3.8",
@@ -38,6 +38,9 @@
         "symfony/cache": "^8.2.2",
         "symfony/clock": "^8.2",
         "symfony/http-client": "^8.2.2"
+    },
+    "conflict": {
+        "spomky-labs/pki-framework": "<1.6.5"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,

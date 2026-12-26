@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=55f6baae30d70bc5e48562328fb40d4b51d959a3153d0bb69f85254b11273c12 -->
+<!-- phil-dev source-sha256=17b3786355c5a78625491d82672ec70b3b1ce6172cb34948d51f9b1647c74b69 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/lti` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.4-alpha - 2026-12-26
+
+### Modifié
+
+- Accepte `phil/safe-http` 0.6, la version mineure qu'ouvre sa branche principale, ainsi que 0.5.1.
+
+### Sécurité
+
+- Refuse `spomky-labs/pki-framework` avant la 1.6.5, que `web-token/jwt-library` installe : les versions antérieures
+  ont des avis de sécurité, le dernier `GHSA-p4fv-3wh4-fgcj` du 2026-12-23, par lequel une chaîne de certificats coûte
+  des secondes de processeur.
 
 ## 0.3.3-alpha - 2026-12-22
 
